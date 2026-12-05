@@ -1,9 +1,9 @@
 import numpy as np
 def update_score(button, score):
     if "*" in button:
-        return score * int("".join(list(button)[2:-1]))
+        return score * int(button[2])
     elif "/" in button:
-        return score // int("".join(list(button)[2:-1]))
+        return score // int(button[2])
     elif "->" in button:
         s_score = str(score)
         A = button[1]
@@ -35,7 +35,6 @@ def main():
             for b3 in buttons:
                 scores.append(update_score(b3, score2))
     distinct = set(scores)
-    print(distinct)
     return sum(distinct)
 if __name__ == "__main__":
     print(main())

@@ -1,9 +1,9 @@
 import numpy as np
 def update_score(button, score):
     if "*" in button:
-        return score * int("".join(list(button)[2:-1]))
+        return score * int(button[2])
     elif "/" in button:
-        return score // int("".join(list(button)[2:-1]))
+        return score // int(button[2])
     elif "->" in button:
         s_score = str(score)
         A = button[1]
