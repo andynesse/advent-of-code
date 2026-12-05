@@ -28,17 +28,19 @@ def main():
 
     values = set([0])
     prev_len = 0
+    prev_values = values
     while prev_len < len(values) or len(values) > 10000:
         prev_len = len(values)
         change = set()
         for button in buttons:
-            for v in values:
+            for v in prev_values:
                 score = update_score(button, v)
                 if score in values:
                     continue
                 if len(str(score)) <= 4:
                     change.add(score)
         values.update(change)
+        prev_values = change
     return sum(values)
 
 if __name__ == "__main__":
