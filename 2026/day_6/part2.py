@@ -13,14 +13,6 @@ def bfs(connections, start):
                 q.append(adj)
     return dist
 
-def x_y_from_dist(d1, d2, d3):
-    sol = []
-    for x in range(47 - d1, 47 + d1 + 1):
-        for y in range(30 - d1, 30 + d1 + 1):
-            if (abs(x - 47) + abs(y - 30) == d1 and abs(x - 29) + abs(y - 59) == d2 and abs(x - 56) + abs(y - 35) == d3):
-                sol.append( (x, y) )
-    return sol
-
 def grid_pos(n, corner_dists, corners, id):
     top_left = corners[0]
     top_right, bottom_left = [corner for corner in corners if corner_dists[top_left][corner] == n-1]
@@ -62,7 +54,6 @@ def main():
         print(coord[1]+47-coords[0][1], -coord[0]+30+coords[0][0])
         print(coord[1]+29-coords[1][1], -coord[0]+59+coords[1][0])
         print(coord[1]+56-coords[2][1], -coord[0]+35+coords[2][0])
-
         return coords
 if __name__ == "__main__":
     print(main())
