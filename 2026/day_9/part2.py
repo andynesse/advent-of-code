@@ -100,17 +100,22 @@ def validate_grid(grid):
         "L": np.array([( 1, 0), ( 0,-1)]),
     }
 
-
     pos = np.array((0,0), dtype=int)
     dir = np.array((1,0), dtype=int)
-    length = 1
-    while length <= n*n-obstacles:
-        pos += dir
-        if (pos == np.array((0,0))).all():
-            if length == n*n-obstacles:
-                return True
-            return False, f"Not long enough, got length {length}, should be {n*n-obstacles}"
 
+    pos_mask = np.zeros_like(grid, dtype=np.bool)
+    pos_mask[pos[1], pos[0]] = True
+
+    while pos_mask.sum() <= n*n-obstacles:
+        pos += dir
+        
+        if (pos == np.array((0,0))).all():
+            if pos_mask.sum() == n*n-obstacles:
+                return True
+            return False, f"Not long enough, got length {pos_mask.sum()}, should be {n*n-obstacles}"
+        if pos_mask[pos[1], pos[0]]:
+            return False, "Position already visited"
+        pos_mask[pos[1], pos[0]] = True
         tile = grid[pos[1], pos[0]]
         
         if tile == "#":
@@ -121,7 +126,6 @@ def validate_grid(grid):
             if (-new_dir == dir).all():
                 new_dir = dirs[1]
             dir = new_dir
-            length += 1
         else:
             return False, f"Unknown tile {tile}"
     return False, "Too long, something went wrong here, maybe inf cycle?"
