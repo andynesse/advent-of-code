@@ -2,13 +2,13 @@ import numpy as np
 from collections import deque
 
 def check_neighbors(grid, pos):
-    directions = {
+    # bool mask of dirs
+    return {
         "up": grid[pos[0]-1][pos[1]] != "#",
         "right": grid[pos[0]][pos[1]+1] != "#",
         "down": grid[pos[0]+1][pos[1]] != "#",
         "left": grid[pos[0]][pos[1]-1] != "#",
     }
-    return directions
 
 def get_dir(key):
     directions = {
@@ -30,8 +30,6 @@ def bfs(connections, start):
 
     while q:
         curr = q.popleft()
-
-
         for adj in connections[curr]:
             if adj not in dist:
                 dist[adj] = dist[curr]+1
@@ -40,6 +38,7 @@ def bfs(connections, start):
 
 
 def make_grids(section):
+    #all grids are nxn
     lines = section.split("\n")
     n = len(lines[0])
     num_grids = section.count("S")
@@ -74,11 +73,13 @@ def main():
         grids = make_grids(section)
         connections = [make_connections(grid) for grid in grids]
         local_tot = 0
-        
+
+        #bst every grid from start
         for i, conns in enumerate(connections):
             distances = bfs(conns, (1,1))
             n = len(grids[i])-2
             local_tot += distances[(n,n)]
+        #multiply toal by local sum
         total *= local_tot
     
     print(total)
